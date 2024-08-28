@@ -5,22 +5,30 @@ El estándar de JWT se basa en otros estándares basados en JSON [JSON Web Signa
 ## Estructura
 Los JSON Web Tokens generalmente están formados por tres partes: un encabezado o header, un contenido o payload, y una firma o signature[5](https://es.wikipedia.org/wiki/JSON_Web_Token#cite_note-5)​. El encabezado identifica qué algoritmo fue usado para generar la firma y normalmente se ve de la siguiente forma:
 
-header = '{"alg":"HS256","typ":"JWT"}'
+`header = '{"alg":"HS256","typ":"JWT"}'`
+
 HS256 indica que este token está firmado utilizando HMAC-SHA256.
 
 El contenido contiene la información de los privilegios o claims del token:
 
-payload = '{"loggedInAs":"admin","iat":1422779638}'
+`payload = '{"loggedInAs":"admin","iat":1422779638}'`
+
 El estándar sugiere incluir una marca temporal o [timestamp](https://es.wikipedia.org/wiki/Timestamp) en inglés, llamado iat para indicar el momento en el que el token fue creado.
 
 La firma está calculada codificando el encabezamiento y el contenido en base64url,  concatenándose ambas partes con un punto como separador:
 
-key           = 'secretkey'
-unsignedToken = encodeBase64Url(header) + '.' + encodeBase64Url(payload)
-signature     = HMAC-SHA256(key, unsignedToken) 
+`key           = 'secretkey'`
+
+`unsignedToken = encodeBase64Url(header) + '.' + encodeBase64Url(payload)`
+
+`signature     = HMAC-SHA256(key, unsignedToken) `
+
 En el token,  las tres partes -encabezado, contenido y firma- están concatenadas utilizando puntos de la siguiente forma:
 
-token = encodeBase64Url(header) + '.' + encodeBase64Url(payload) + '.' + encodeBase64Url(signature) # token es: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dnZWRJbkFzIjoiYWRtaW4iLCJpYXQiOjE0MjI3Nzk2Mzh9.gzSraSYS8EXBxLN_oWnFSRgCzcmJmMjLiuyu5CSpyHI 
+`token = encodeBase64Url(header) + '.' + encodeBase64Url(payload) + '.' + encodeBase64Url(signature)`
+
+token es: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dnZWRJbkFzIjoiYWRtaW4iLCJpYXQiOjE0MjI3Nzk2Mzh9.gzSraSYS8EXBxLN_oWnFSRgCzcmJmMjLiuyu5CSpyHI `
+
 El token puede ser fácilmente transmitido en entornos [HTML](https://es.wikipedia.org/wiki/HTML) y [HTTP](https://es.wikipedia.org/wiki/Protocolo_de_transferencia_de_hipertexto), siendo similar a estándares basados en XML como [SAML](https://es.wikipedia.org/wiki/Security_Assertion_Markup_Language). Generalmente los algoritmos de cifrado utilizados son [HMAC](https://es.wikipedia.org/wiki/HMAC) con [SHA-256](https://es.wikipedia.org/wiki/SHA-2) (HS256) y [firma digital](https://es.wikipedia.org/wiki/Firma_digital) con [SHA-256](https://es.wikipedia.org/wiki/SHA-2) (RS256).
 
 ## Uso
